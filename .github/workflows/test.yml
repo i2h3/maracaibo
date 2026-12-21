@@ -48,7 +48,7 @@ jobs:
       - name: Run tests on iOS Simulator
         run: |
           xcodebuild test \
-            -scheme SwiftPackageTemplate \
+            -scheme Maracaibo \
             -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 
   test-tvos:
@@ -66,7 +66,7 @@ jobs:
       - name: Run tests on tvOS Simulator
         run: |
           xcodebuild test \
-            -scheme SwiftPackageTemplate \
+            -scheme Maracaibo \
             -destination 'platform=tvOS Simulator,name=Apple TV 4K (4th generation)'
 
   test-watchos:
@@ -84,7 +84,7 @@ jobs:
       - name: Run tests on watchOS Simulator
         run: |
           xcodebuild test \
-            -scheme SwiftPackageTemplate \
+            -scheme Maracaibo \
             -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm)'
 
   test-visionos:
@@ -102,5 +102,5 @@ jobs:
       - name: Run tests on visionOS Simulator
         run: |
           xcodebuild test \
-            -scheme SwiftPackageTemplate \
+            -scheme Maracaibo \
             -destination 'platform=visionOS Simulator,OS=27.2,name=Apple Vision Pro'

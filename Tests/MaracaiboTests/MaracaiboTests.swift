@@ -1,4 +1,4 @@
-@testable import SwiftPackageTemplate
+@testable import Maracaibo
 import Testing
 
 @Test
