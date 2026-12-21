@@ -1,0 +1,14 @@
+name: SwiftFormat
+
+on:
+  pull_request:
+    paths:
+      - '**/*.swift'
+
+jobs:
+  Lint:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - name: SwiftFormat
+        run: swiftformat --lint . --reporter github-actions-log

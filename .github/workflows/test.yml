@@ -1,0 +1,106 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - '**/Documentation.docc/**'
+  pull_request:
+    branches: [ main ]
+    paths-ignore:
+      - '**/Documentation.docc/**'
+  workflow_dispatch:
+
+jobs:
+  test-macos:
+    name: macOS
+    runs-on: xcode-27
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      
+      - name: Show Swift version
+        run: swift --version
+      
+      - name: Run tests
+        run: swift test
+
+  test-ios:
+    name: iOS
+    runs-on: xcode-27
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      
+      - name: List available simulators
+        run: xcrun simctl list devices available
+      
+      - name: Run tests on iOS Simulator
+        run: |
+          xcodebuild test \
+            -scheme SwiftPackageTemplate \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+
+  test-tvos:
+    name: tvOS
+    runs-on: xcode-27
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      
+      - name: Run tests on tvOS Simulator
+        run: |
+          xcodebuild test \
+            -scheme SwiftPackageTemplate \
+            -destination 'platform=tvOS Simulator,name=Apple TV 4K (4th generation)'
+
+  test-watchos:
+    name: watchOS
+    runs-on: xcode-27
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      
+      - name: Run tests on watchOS Simulator
+        run: |
+          xcodebuild test \
+            -scheme SwiftPackageTemplate \
+            -destination 'platform=watchOS Simulator,name=Apple Watch Series 12 (46mm)'
+
+  test-visionos:
+    name: visionOS
+    runs-on: xcode-27
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      
+      - name: Run tests on visionOS Simulator
+        run: |
+          xcodebuild test \
+            -scheme SwiftPackageTemplate \
+            -destination 'platform=visionOS Simulator,OS=27.2,name=Apple Vision Pro'
